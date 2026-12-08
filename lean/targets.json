@@ -24,6 +24,30 @@
           "value": "猜想问，将三块情形的阈值从 $3|S|-3$ 降到 $3|S|-4$，能否迫使生成子群交换。例 6.2 在 $|S|=3$ 时给出 $2|S|-1=3|S|-4=5$。把这三个元素各列为一个单点集，即得到反例所需的三块。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonemptiness makes S² nonempty. Thus when |S| = 1, the integer and truncated natural bounds are both false. At larger sizes the arithmetic bounds coincide.",
+        "correspondence": {
+          "conclusion": "The generated subgroup of S is abelian.",
+          "correspondence": "Finsets supply finiteness. The union equality and three Disjoint premises describe the decomposition. The closure of the set coercion is the generated subgroup, and pointwise finset multiplication followed by card computes the product-set size.",
+          "definitions": "Section 1 defines an abelian set by the subgroup it generates. Section 2 defines S² as the set of products of ordered pairs from S. Torsion-free has its usual group-theoretic meaning.",
+          "hypotheses": "A torsion-free group, a nonempty finite S, its expression as a union of three pairwise disjoint abelian subsets, and |S²| ≤ 3|S|−4.",
+          "reviewer": "site-review-_e5odzIvXJiW2eOKILuICl4P6XbG-xz_sVOly24lK7Q",
+          "scope": "The frozen assertion is the v1 printing and agrees with v2. v3 requires each piece to have cardinality at least three. The counterexample to v1 and v2 uses singletons.",
+          "source_statement": "Mohan and Neetu, arXiv:2607.11194v1, Section 6, Conjecture 6.2, printed and PDF page 26."
+        },
+        "dependencies": "The mathematical definitions are in Sections 1 and 2. The coordinate group law is in Section 5 and the product calculation in Example 6.2. The frozen Lean file imports only the two Mathlib modules needed for the proposition. The independent proof uses the pinned TrureTuring result62.",
+        "domains": "G ranges over groups with carrier in Lean Type and has decidable equality for finset operations. The concrete refutation uses a group on integer pairs in that universe and also refutes the ordinary mathematical statement with unrestricted carrier size.",
+        "evidence": {
+          "audit_sha256": "9bed0d7f8015f1eb206c44ef594d878e52bbeacfa4c0948bd4ac264b4b4bbea3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "525668347c9adb83dc32ca35d638bbc75cd79372188e5fcf4041d58cb7c1da5b"
+        },
+        "nonvacuity": "The size-three witness in the torsion-free Klein bottle group satisfies the partition and bound premises. The first two members fail to commute.",
+        "preparer": "site-publication-e83c97f4e1945b016532ba13fadde1c3054c01b4",
+        "reviewer": "site-review-_e5odzIvXJiW2eOKILuICl4P6XbG-xz_sVOly24lK7Q",
+        "source_sha256": "ea128a9d66df09be543fa0a0d26a84cc06092770b2934784283398bab01ab8cf",
+        "target_digest": "ac01988598ee4c1b79921a4b0ae15f2bbbdc28cf65df4dbc1c2d11ef61188ad1"
+      },
       "source": {
         "authors": [
           "Mohan",
@@ -35,7 +59,7 @@
         "revision": "e83c97f4e1945b016532ba13fadde1c3054c01b4",
         "sha256": "ea128a9d66df09be543fa0a0d26a84cc06092770b2934784283398bab01ab8cf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac01988598ee4c1b79921a4b0ae15f2bbbdc28cf65df4dbc1c2d11ef61188ad1"
     }
   }
