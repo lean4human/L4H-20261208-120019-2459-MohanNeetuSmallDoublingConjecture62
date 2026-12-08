@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a torsion-free group",
+      "id": "ambient-group",
+      "lean_fragment": "∀ (G : Type) [Group G] [DecidableEq G], MohanNeetu62.IsTorsionFreeGroup G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $S=A\\cup B\\cup C$, where $A$, $B$, and $C$ are pairwise disjoint abelian sets.",
+      "id": "finite-disjoint-union",
+      "lean_fragment": "∀ S A B C : Finset G, S.Nonempty → S = A ∪ B ∪ C →\n      Disjoint A B → Disjoint A C → Disjoint B C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $X$ is abelian if its generated subgroup $\\langle X\\rangle$ is abelian.",
+      "id": "abelian-pieces",
+      "lean_fragment": "MohanNeetu62.IsAbelianSet (A : Set G) →\n      MohanNeetu62.IsAbelianSet (B : Set G) →\n      MohanNeetu62.IsAbelianSet (C : Set G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $k=|S|$ and $S^2=\\{xy\\mid x,y\\in S\\}$.",
+      "id": "doubling-bound",
+      "lean_fragment": "(S * S).card ≤ 3 * S.card - 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $|S^2|\\le 3k-4$, must the generated subgroup $\\langle S\\rangle$ be abelian?",
+      "id": "abelian-conclusion",
+      "lean_fragment": "→ MohanNeetu62.IsAbelianSet (S : Set G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e83c97f4e1945b016532ba13fadde1c3054c01b4",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the affirmative assertion in arXiv:2607.11194v1. The v2 statement is equivalent. The v3 conjecture adds the requirement that each piece have at least three elements, which the singleton counterexample does not satisfy.",
+      "credit": "Mohan and Neetu proposed the conjecture on 13 July 2026 in Section 6, page 26, and provided the family and product count in Example 6.2. TrureTuring observed that the k = 3 member splits into three singletons and checked the resulting disproof in Lean as result62.",
+      "motivation": "Mohan and Neetu's Example 6.1 gives a three-piece obstruction at 3|S|−3. Conjecture 6.2 asks whether the lower threshold 3|S|−4 forces the generated subgroup to be abelian.",
+      "statement": "Let $G$ be a torsion-free group and let $S$ be a nonempty finite subset of $G$. Suppose $S=A\\cup B\\cup C$, where $A$, $B$, and $C$ are pairwise disjoint abelian sets. Write $k=|S|$ and $S^2=\\{xy\\mid x,y\\in S\\}$. If $|S^2|\\le 3k-4$, must the generated subgroup $\\langle S\\rangle$ be abelian?",
+      "title": "Mohan–Neetu Conjecture 6.2 on small doubling for three disjoint abelian sets"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化 arXiv:2607.11194v1 的肯定命题，v2 的题意与之相同。v3 增加每块至少三个元素的条件，单点分块反例适用于 v1 和 v2。",
+      "credit": "Mohan 与 Neetu 于 2026 年 7 月 13 日在第 6 节第 26 页提出猜想，并在例 6.2 给出集合族及乘积集计数。TrureTuring 取 k = 3 并分成三个单点集，以 Lean 声明 result62 核实了完整否证。",
+      "motivation": "Mohan 与 Neetu 在例 6.1 中给出三块情形在 3|S|−3 处的反例。猜想 6.2 问把阈值降至 3|S|−4 是否足以保证生成子群交换。",
+      "statement": "设 $G$ 为无挠群，$S$ 为 $G$ 的非空有限子集。设 $S=A\\cup B\\cup C$，其中 $A$、$B$、$C$ 是两两不交的阿贝尔集合。记 $k=|S|$，$S^2=\\{xy\\mid x,y\\in S\\}$。若 $|S^2|\\le 3k-4$，则生成子群 $\\langle S\\rangle$ 必为阿贝尔群吗？",
+      "title": "Mohan–Neetu 猜想 6.2：三个两两不交的阿贝尔集合的小倍增"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-120019-2459-MohanNeetuSmallDoublingConjecture62",
+  "review_scope": {
+    "boundary_cases": "Nonemptiness makes S² nonempty. Thus when |S| = 1, the integer and truncated natural bounds are both false. At larger sizes the arithmetic bounds coincide.",
+    "correspondence": {
+      "conclusion": "The generated subgroup of S is abelian.",
+      "correspondence": "Finsets supply finiteness. The union equality and three Disjoint premises describe the decomposition. The closure of the set coercion is the generated subgroup, and pointwise finset multiplication followed by card computes the product-set size.",
+      "definitions": "Section 1 defines an abelian set by the subgroup it generates. Section 2 defines S² as the set of products of ordered pairs from S. Torsion-free has its usual group-theoretic meaning.",
+      "hypotheses": "A torsion-free group, a nonempty finite S, its expression as a union of three pairwise disjoint abelian subsets, and |S²| ≤ 3|S|−4.",
+      "reviewer": "site-review-_e5odzIvXJiW2eOKILuICl4P6XbG-xz_sVOly24lK7Q",
+      "scope": "The frozen assertion is the v1 printing and agrees with v2. v3 requires each piece to have cardinality at least three. The counterexample to v1 and v2 uses singletons.",
+      "source_statement": "Mohan and Neetu, arXiv:2607.11194v1, Section 6, Conjecture 6.2, printed and PDF page 26."
+    },
+    "dependencies": "The mathematical definitions are in Sections 1 and 2. The coordinate group law is in Section 5 and the product calculation in Example 6.2. The frozen Lean file imports only the two Mathlib modules needed for the proposition. The independent proof uses the pinned TrureTuring result62.",
+    "domains": "G ranges over groups with carrier in Lean Type and has decidable equality for finset operations. The concrete refutation uses a group on integer pairs in that universe and also refutes the ordinary mathematical statement with unrestricted carrier size.",
+    "nonvacuity": "The size-three witness in the torsion-free Klein bottle group satisfies the partition and bound premises. The first two members fail to commute.",
+    "preparer": "site-publication-e83c97f4e1945b016532ba13fadde1c3054c01b4",
+    "reviewer": "site-review-_e5odzIvXJiW2eOKILuICl4P6XbG-xz_sVOly24lK7Q",
+    "source_sha256": "ea128a9d66df09be543fa0a0d26a84cc06092770b2934784283398bab01ab8cf",
+    "target_digest": "ac01988598ee4c1b79921a4b0ae15f2bbbdc28cf65df4dbc1c2d11ef61188ad1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohan",
+      "Neetu"
+    ],
+    "locator": "arXiv:2607.11194v1, §6, Conjecture 6.2, printed p. 26 (PDF page 26). Abelian sets in §1, p. 1. Product sets in §2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Mohan and Neetu posed the conjecture. Their Example 6.1 gives the three-piece boundary count |S²| = 3|S| − 3. Their Example 6.2 supplies the family {(1,1), …, (k,1)} and the count |S²| = 2k − 1 in the Klein bottle group. The TrureTuring refutation result62 applies that family at k = 3 with three singleton pieces and checks torsion-freeness, the five distinct products, and noncommutativity.",
+    "revision": "e83c97f4e1945b016532ba13fadde1c3054c01b4",
+    "sha256": "ea128a9d66df09be543fa0a0d26a84cc06092770b2934784283398bab01ab8cf"
+  },
+  "source_digest": "ea128a9d66df09be543fa0a0d26a84cc06092770b2934784283398bab01ab8cf",
+  "sources": {
+    "README.md": {
+      "sha256": "ea128a9d66df09be543fa0a0d26a84cc06092770b2934784283398bab01ab8cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Torsion\nimport Mathlib.Algebra.Group.Pointwise.Finset.Basic\n\nopen scoped Pointwise\n\n/-- Every nonidentity element has infinite order. -/\ndef MohanNeetu62.IsTorsionFreeGroup (G : Type) [Group G] : Prop :=\n  ∀ g : G, g ≠ 1 → ¬ IsOfFinOrder g\n\n/-- A subset is abelian when its generated subgroup is abelian. -/\ndef MohanNeetu62.IsAbelianSet {G : Type} [Group G] (X : Set G) : Prop :=\n  ∀ a ∈ Subgroup.closure X, ∀ b ∈ Subgroup.closure X, a * b = b * a\n\n/-- Mohan and Neetu, arXiv:2607.11194v1, Conjecture 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [DecidableEq G], MohanNeetu62.IsTorsionFreeGroup G →\n    ∀ S A B C : Finset G, S.Nonempty → S = A ∪ B ∪ C →\n      Disjoint A B → Disjoint A C → Disjoint B C →\n      MohanNeetu62.IsAbelianSet (A : Set G) →\n      MohanNeetu62.IsAbelianSet (B : Set G) →\n      MohanNeetu62.IsAbelianSet (C : Set G) →\n      (S * S).card ≤ 3 * S.card - 4 → MohanNeetu62.IsAbelianSet (S : Set G)\n",
+    "state": "preparing",
+    "target_digest": "ac01988598ee4c1b79921a4b0ae15f2bbbdc28cf65df4dbc1c2d11ef61188ad1"
+  },
+  "target_id": "proposition"
+}
