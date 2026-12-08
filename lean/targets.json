@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-120019-2459-MohanNeetuSmallDoublingConjecture62",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a torsion-free group and let $S$ be a nonempty finite subset of $G$. Suppose $S=A\\cup B\\cup C$, where $A$, $B$, and $C$ are pairwise disjoint abelian sets. Write $k=|S|$ and $S^2=\\{xy\\mid x,y\\in S\\}$. If $|S^2|\\le 3k-4$, must the generated subgroup $\\langle S\\rangle$ be abelian?",
+          "title": "Mohan–Neetu Conjecture 6.2 on small doubling for three disjoint abelian sets",
+          "value": "The conjecture asks whether lowering the three-piece threshold from $3|S|-3$ to $3|S|-4$ forces commutativity. At $|S|=3$, Example 6.2 gives $2|S|-1=3|S|-4=5$. Splitting its set into singletons exhibits the obstruction."
+        },
+        "zh": {
+          "statement": "设 $G$ 为无挠群，$S$ 为 $G$ 的非空有限子集。设 $S=A\\cup B\\cup C$，其中 $A$、$B$、$C$ 是两两不交的阿贝尔集合。记 $k=|S|$，$S^2=\\{xy\\mid x,y\\in S\\}$。若 $|S^2|\\le 3k-4$，则生成子群 $\\langle S\\rangle$ 必为阿贝尔群吗？",
+          "title": "Mohan–Neetu 猜想 6.2：三个两两不交的阿贝尔集合的小倍增",
+          "value": "猜想问，将三块情形的阈值从 $3|S|-3$ 降到 $3|S|-4$，能否迫使生成子群交换。例 6.2 在 $|S|=3$ 时给出 $2|S|-1=3|S|-4=5$。把这三个元素各列为一个单点集，即得到反例所需的三块。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohan",
+          "Neetu"
+        ],
+        "locator": "arXiv:2607.11194v1, §6, Conjecture 6.2, printed p. 26 (PDF page 26). Abelian sets in §1, p. 1. Product sets in §2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Mohan and Neetu posed the conjecture. Their Example 6.1 gives the three-piece boundary count |S²| = 3|S| − 3. Their Example 6.2 supplies the family {(1,1), …, (k,1)} and the count |S²| = 2k − 1 in the Klein bottle group. The TrureTuring refutation result62 applies that family at k = 3 with three singleton pieces and checks torsion-freeness, the five distinct products, and noncommutativity.",
+        "revision": "e83c97f4e1945b016532ba13fadde1c3054c01b4",
+        "sha256": "ea128a9d66df09be543fa0a0d26a84cc06092770b2934784283398bab01ab8cf"
+      },
+      "state": "preparing",
+      "target_digest": "ac01988598ee4c1b79921a4b0ae15f2bbbdc28cf65df4dbc1c2d11ef61188ad1"
+    }
+  }
 }
